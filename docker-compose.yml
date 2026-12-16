@@ -1,0 +1,13 @@
+services:
+  vigilo:
+    image: ghcr.io/majorhavoc257/vigilo:latest
+    # or build it yourself: build: .
+    container_name: vigilo
+    ports:
+      - "3100:3100"
+    volumes:
+      - ./data:/data
+      - /var/run/docker.sock:/var/run/docker.sock:ro # lets Vigilo watch your other containers
+    environment:
+      - TZ=America/New_York
+    restart: unless-stopped

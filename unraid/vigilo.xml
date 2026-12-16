@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>vigilo</Name>
+  <Repository>ghcr.io/majorhavoc257/vigilo:latest</Repository>
+  <Registry>https://github.com/majorhavoc257/vigilo/pkgs/container/vigilo</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/majorhavoc257/vigilo</Support>
+  <Project>https://github.com/majorhavoc257/vigilo</Project>
+  <Overview>Vigilo: self-hosted uptime monitor. Watches your Unraid apps, websites, ports and DNS, shows a public status page, and has an API and embeds for other sites.</Overview>
+  <Category>Tools: Status:Stable</Category>
+  <WebUI>http://[IP]:[PORT:3100]/admin</WebUI>
+  <Icon>https://raw.githubusercontent.com/majorhavoc257/vigilo/main/web/public/icon.png</Icon>
+  <!-- The repo is private, so Unraid cannot fetch this icon until the repo is public; replace with any public icon URL if needed. -->
+  <ExtraParams>--restart unless-stopped</ExtraParams>
+  <Config Name="Web UI port" Target="3100" Default="3100" Mode="tcp" Description="Port for the dashboard, status page and API." Type="Port" Display="always" Required="true" Mask="false">3100</Config>
+  <Config Name="App data" Target="/data" Default="/mnt/user/appdata/vigilo" Mode="rw" Description="Database and settings." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/vigilo</Config>
+  <Config Name="Docker socket" Target="/var/run/docker.sock" Default="/var/run/docker.sock" Mode="ro" Description="Read-only access so Vigilo can find and watch your other containers." Type="Path" Display="always" Required="false" Mask="false">/var/run/docker.sock</Config>
+  <Config Name="Time zone" Target="TZ" Default="America/New_York" Description="Your time zone." Type="Variable" Display="advanced" Required="false" Mask="false">America/New_York</Config>
+</Container>
