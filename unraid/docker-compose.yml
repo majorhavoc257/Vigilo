@@ -1,0 +1,20 @@
+# Vigilo for Unraid. Put the "vigilo" folder in /mnt/user/appdata/ so you have:
+#   /mnt/user/appdata/vigilo/app/                (the source, built into the image)
+#   /mnt/user/appdata/vigilo/docker-compose.yml  (this file)
+# Paths below are absolute so this also works from the Compose Manager plugin.
+services:
+  vigilo:
+    build: /mnt/user/appdata/vigilo/app
+    image: vigilo:local
+    container_name: vigilo
+    ports:
+      - "3100:3100"
+    volumes:
+      - /mnt/user/appdata/vigilo/data:/data
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - TZ=America/New_York
+    labels:
+      net.unraid.docker.webui: "http://[IP]:[PORT:3100]/admin"
+      net.unraid.docker.icon: "https://raw.githubusercontent.com/majorhavoc257/vigilo/main/web/public/icon.png"
+    restart: unless-stopped
